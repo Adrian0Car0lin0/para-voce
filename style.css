@@ -1,0 +1,222 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --paper: #fff6fa;
+  --ink: #4d1028;
+  --rose: #ff7aad;
+  --gold: #ffd7a8;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 104, 167, .28), transparent 30%),
+    radial-gradient(circle at 16% 18%, rgba(255, 204, 226, .12), transparent 24%),
+    radial-gradient(circle at 84% 22%, rgba(255, 188, 206, .10), transparent 22%),
+    linear-gradient(135deg, #090004 0%, #21000d 42%, #050003 100%);
+  color: white;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 32%, rgba(0,0,0,.32) 74%, rgba(0,0,0,.72) 100%);
+  z-index: 2;
+}
+
+.ui {
+  position: relative;
+  z-index: 3;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.intro {
+  position: absolute;
+  top: clamp(42px, 10vh, 86px);
+  width: 100%;
+  text-align: center;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.intro.hidden {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  font-size: clamp(.68rem, 2.5vw, .86rem);
+  opacity: .75;
+}
+
+h1 {
+  margin: 8px 0 26px;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 11vw, 6.4rem);
+  text-shadow: 0 0 24px rgba(255, 130, 185, .55);
+}
+
+.start-button {
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid rgba(255, 232, 242, .46);
+  border-radius: 999px;
+  padding: 15px 28px;
+  color: #fff7fb;
+  background: rgba(255, 129, 180, .16);
+  backdrop-filter: blur(12px);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .78rem;
+  box-shadow:
+    0 0 28px rgba(255, 117, 176, .22),
+    inset 0 0 16px rgba(255,255,255,.08);
+  transition: transform .28s ease, background .28s ease, box-shadow .28s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 151, 196, .24);
+  box-shadow:
+    0 0 36px rgba(255, 117, 176, .35),
+    inset 0 0 16px rgba(255,255,255,.10);
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: .9rem;
+  opacity: .58;
+}
+
+.music-button {
+  pointer-events: auto;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.32);
+  color: white;
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  font-size: 1.18rem;
+  opacity: .78;
+}
+
+.music-button.playing {
+  background: rgba(255, 134, 187, .25);
+  box-shadow: 0 0 22px rgba(255, 126, 184, .28);
+}
+
+.letter {
+  width: min(88vw, 580px);
+  opacity: 0;
+  transform: translateY(36px) scale(.88);
+  transition:
+    opacity 1.6s ease,
+    transform 1.8s cubic-bezier(.19, 1, .22, 1);
+  pointer-events: none;
+}
+
+.letter.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.paper {
+  position: relative;
+  min-height: min(68vh, 520px);
+  padding: clamp(32px, 7vw, 58px);
+  border-radius: 34px;
+  color: var(--ink);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.92), transparent 42%),
+    linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,239,247,.96));
+  border: 1px solid rgba(255,255,255,.88);
+  box-shadow:
+    0 34px 100px rgba(0,0,0,.46),
+    0 0 70px rgba(255, 128, 184, .22),
+    inset 0 0 70px rgba(255, 187, 213, .24);
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border-radius: 45px;
+  background: radial-gradient(circle, rgba(255, 208, 229, .28), transparent 67%);
+  filter: blur(12px);
+  z-index: -1;
+}
+
+.paper h2 {
+  margin: 8px 0 24px;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 7vw, 3.5rem);
+}
+
+.paper p {
+  margin: 0 auto 18px;
+  max-width: 460px;
+  font-size: clamp(1.02rem, 3.8vw, 1.28rem);
+  line-height: 1.68;
+}
+
+.signature {
+  margin-top: 28px !important;
+  font-style: italic;
+}
+
+.ornament {
+  width: 120px;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(115, 28, 64, .42), transparent);
+}
+
+.ornament.top {
+  margin-bottom: 22px;
+}
+
+.ornament.bottom {
+  margin-top: 28px;
+}
+
+@media (max-width: 520px) {
+  .intro {
+    top: 44px;
+  }
+
+  .letter {
+    width: 90vw;
+  }
+
+  .paper {
+    min-height: 58vh;
+  }
+}

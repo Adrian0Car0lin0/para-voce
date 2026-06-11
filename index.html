@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para você</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div class="vignette"></div>
+
+  <main class="ui">
+    <div id="intro" class="intro">
+      <p class="eyebrow">uma surpresa especial</p>
+      <h1>Para você</h1>
+      <button id="startButton" class="start-button">tocar para revelar</button>
+      <p class="hint">toque uma vez e deixe a magia acontecer</p>
+    </div>
+
+    <section id="letter" class="letter" aria-hidden="true">
+      <div class="paper">
+        <div class="ornament top"></div>
+        <h2>Feliz Dia dos Namorados</h2>
+        <p>
+          Benzinho, hoje comemoramos mais um dia dos namorados,
+          com amor, respeito e companheirismo. Ao longo desses 5
+          anos juntos, tenho plena certeza de que você é o amor da
+          minha vida.
+        </p>
+        <p>
+          Sei que o momento em que estamos é de decisões importantes para
+          o nosso futuro, mas seja o que escolhermos fazer, desde de que
+          eu esteja com você, serei o homem mais feliz do mundo.
+        </p>
+        <p class="signature">Te amo muito! Com amor, Adriano Carolino.</p>
+        <div class="ornament bottom"></div>
+      </div>
+    </section>
+
+    <button id="musicButton" class="music-button" aria-label="Tocar ou pausar música">♪</button>
+  </main>
+
+  <audio id="music" src="assets/Musica.mp3" preload="auto" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
